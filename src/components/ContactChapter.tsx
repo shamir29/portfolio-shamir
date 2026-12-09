@@ -28,14 +28,14 @@ export function ContactChapter({
     const ctx = gsap.context(() => {
       gsap.from('[data-closing-reveal]', {
         opacity: 0,
-        y: 28,
-        duration: 0.85,
-        stagger: 0.12,
+        y: 22,
+        duration: 0.75,
+        stagger: 0.1,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: section,
-          start: 'top 74%',
+          start: 'top 80%',
           once: true,
         },
       });
@@ -61,137 +61,143 @@ export function ContactChapter({
       id="chapter-07"
       ref={sectionRef}
       aria-label="Chapter 07: Contact"
-      className="relative pt-28 sm:pt-36 lg:pt-44 pb-16 bg-[#0A0C11] text-[#F6F8FB] border-t border-[#C8D0DE]/16"
+      className="relative pt-16 sm:pt-24 lg:pt-28 pb-14 bg-gradient-to-b from-transparent via-[#250710]/65 to-[#1D050C] text-[#F6EEDF]"
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+      {/* Soft warm burgundy aura seamlessly blending Chapter 07 into the page */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-72 opacity-80"
+        style={{
+          background:
+            'radial-gradient(ellipse 68% 75% at 50% 18%, rgba(124, 26, 54, 0.28) 0%, rgba(232, 204, 160, 0.06) 45%, transparent 78%)',
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         {/* Closing chapter label */}
-        <div data-closing-reveal className="flex items-center gap-4 mb-8">
-          <span className="font-mono-tabular text-xs font-semibold tracking-[0.16em] text-[#C8D0DE]">
+        <div data-closing-reveal className="flex items-center gap-3.5 mb-6">
+          <span className="font-mono-tabular text-xs font-semibold tracking-[0.16em] text-[#E8CCA0]">
             Chapter 07
           </span>
           <span
             aria-hidden="true"
-            className="h-[2px] w-12 bg-[#D4DAE5] shadow-[0_0_14px_rgba(226,232,244,0.8)]"
+            className="h-[2px] w-12 rounded-full bg-gradient-to-r from-[#F6EEDF] via-[#E8CCA0] to-transparent"
           />
-          <span className="text-xs font-semibold tracking-[0.06em] text-[#9CA5B7]">
-            Closing Scene · Contact
+          <span className="text-xs font-medium tracking-[0.06em] text-[#DECDBB]">
+            Contact
           </span>
         </div>
 
-        {/* Monumental cinema closing statement */}
-        <div data-closing-reveal className="max-w-4xl">
-          <h2 className="font-display text-3xl sm:text-5xl lg:text-[4.25rem] font-black tracking-[-0.036em] leading-[1.01] text-[#F6F8FB] balance">
-            Let&apos;s build something{' '}
-            <span className="text-[#9EA8BA]">enduring together.</span>
-          </h2>
-          <p className="mt-6 text-base sm:text-lg leading-[1.72] text-[#A2ABB9] max-w-[54ch]">
-            {PORTFOLIO_PROFILE.closingStatement}
-          </p>
-        </div>
-
-        {/* Direct contact & primary downloads */}
+        {/* Blended rounded executive contact panel */}
         <div
           data-closing-reveal
-          className="mt-14 pt-12 border-t border-[#C8D0DE]/14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12"
+          className="burgundy-surface-warm rounded-3xl p-7 sm:p-10 lg:p-12"
         >
-          {/* Email & Phone */}
-          <div className="lg:col-span-6 space-y-6">
-            <div>
-              <p className="font-mono-tabular text-[11px] font-semibold tracking-[0.12em] text-[#8E97A8] mb-2">
-                Direct Email
-              </p>
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={`mailto:${PORTFOLIO_PROFILE.email}`}
-                  className="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-[#F6F8FB] hover:text-[#C8D0DE] transition-colors inline-flex items-center gap-2.5 break-all"
-                >
-                  <Mail className="w-5 h-5 text-[#9CA5B7] shrink-0" />
-                  <span>{PORTFOLIO_PROFILE.email}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(PORTFOLIO_PROFILE.email, 'email')}
-                  aria-label="Copy email address"
-                  className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 bg-[#131720] border border-[#C8D0DE]/22 hover:border-[#F6F8FB]/55 text-xs font-medium text-[#D4DAE5] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  {copiedField === 'email' ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <p className="font-mono-tabular text-[11px] font-semibold tracking-[0.12em] text-[#8E97A8] mb-2">
-                Phone · {PORTFOLIO_PROFILE.location}
-              </p>
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={`tel:${PORTFOLIO_PROFILE.phoneRaw}`}
-                  className="font-mono-tabular text-base sm:text-lg font-medium text-[#D4DAE5] hover:text-white transition-colors inline-flex items-center gap-2"
-                >
-                  <Phone className="w-4 h-4 text-[#9CA5B7]" />
-                  <span>{PORTFOLIO_PROFILE.phone}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(PORTFOLIO_PROFILE.phoneRaw, 'phone')}
-                  aria-label="Copy phone number"
-                  className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 bg-[#131720] border border-[#C8D0DE]/22 hover:border-[#F6F8FB]/55 text-xs font-medium text-[#D4DAE5] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  {copiedField === 'phone' ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-
-            <div className="pt-3 flex flex-wrap items-center gap-4">
-              <MagneticWrap disabled={reducedMotion}>
-                <a
-                  href={PORTFOLIO_PROFILE.resumePdfPath}
-                  download={PORTFOLIO_PROFILE.resumeFileName}
-                  className="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-7 py-3 text-sm font-bold text-[#090B10] bg-[#F4F6FA] hover:bg-[#DCE2EC] silver-glow-dark-strong transition-all whitespace-nowrap shrink-0"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download Resume</span>
-                </a>
-              </MagneticWrap>
-
-              <MagneticWrap disabled={reducedMotion}>
-                <button
-                  type="button"
-                  onClick={onOpenRecruiterView}
-                  className="inline-flex items-center justify-center min-h-[50px] px-6 py-3 text-sm font-semibold text-[#F6F8FB] bg-[#131720] border border-[#C8D0DE]/28 hover:border-[#F6F8FB]/65 silver-glow-dark transition-all whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  Open Recruiter View
-                </button>
-              </MagneticWrap>
-            </div>
+          <div className="max-w-3xl mb-10">
+            <h2 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[0.02em] leading-[0.96] text-[#F6EEDF] balance">
+              Let&apos;s build something{' '}
+              <span className="text-[#E8CCA0]">enduring together.</span>
+            </h2>
+            <p className="mt-4 text-sm sm:text-base leading-[1.7] text-[#DECDBB] max-w-[54ch]">
+              {PORTFOLIO_PROFILE.closingStatement}
+            </p>
           </div>
 
-          {/* Verified External Profiles */}
-          <div className="lg:col-span-6">
-            <p className="font-mono-tabular text-[11px] font-semibold tracking-[0.12em] text-[#8E97A8] mb-4">
-              Profiles &amp; Code
-            </p>
-            <div className="divide-y divide-[#C8D0DE]/14 border-y border-[#C8D0DE]/14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pt-8 border-t border-[#F6EEDF]/14">
+            {/* Direct Contact & Actions */}
+            <div className="lg:col-span-6 space-y-6">
+              <div>
+                <p className="font-mono-tabular text-[11px] font-semibold tracking-[0.12em] text-[#E8CCA0] mb-2">
+                  Direct Email
+                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={`mailto:${PORTFOLIO_PROFILE.email}`}
+                    className="font-display text-2xl sm:text-3xl font-bold tracking-[0.02em] text-[#F6EEDF] hover:text-[#E8CCA0] transition-colors inline-flex items-center gap-2.5 break-all"
+                  >
+                    <Mail className="w-5 h-5 text-[#E8CCA0] shrink-0" />
+                    <span>{PORTFOLIO_PROFILE.email}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(PORTFOLIO_PROFILE.email, 'email')}
+                    aria-label="Copy email address"
+                    className="apple-glass-secondary inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    {copiedField === 'email' ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-[#E8CCA0]" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 text-[#DECDBB]" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <p className="font-mono-tabular text-[11px] font-semibold tracking-[0.12em] text-[#E8CCA0] mb-2">
+                  Phone · {PORTFOLIO_PROFILE.location}
+                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={`tel:${PORTFOLIO_PROFILE.phoneRaw}`}
+                    className="font-mono-tabular text-base font-medium text-[#DECDBB] hover:text-[#F6EEDF] transition-colors inline-flex items-center gap-2"
+                  >
+                    <Phone className="w-4 h-4 text-[#E8CCA0]" />
+                    <span>{PORTFOLIO_PROFILE.phone}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(PORTFOLIO_PROFILE.phoneRaw, 'phone')}
+                    aria-label="Copy phone number"
+                    className="apple-glass-secondary inline-flex items-center gap-1.5 min-h-[34px] px-3.5 py-1 rounded-full text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    {copiedField === 'phone' ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-[#E8CCA0]" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 text-[#DECDBB]" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3.5">
+                <MagneticWrap disabled={reducedMotion}>
+                  <a
+                    href={PORTFOLIO_PROFILE.resumePdfPath}
+                    download={PORTFOLIO_PROFILE.resumeFileName}
+                    className="apple-glass-primary inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-full text-sm font-semibold whitespace-nowrap shrink-0"
+                  >
+                    <Download className="w-4 h-4 text-[#E8CCA0]" />
+                    <span>Download Resume</span>
+                  </a>
+                </MagneticWrap>
+
+                <MagneticWrap disabled={reducedMotion}>
+                  <button
+                    type="button"
+                    onClick={onOpenRecruiterView}
+                    className="apple-glass-secondary inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-full text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Open Recruiter View
+                  </button>
+                </MagneticWrap>
+              </div>
+            </div>
+
+            {/* Verified External Profiles */}
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {[
                 {
                   name: 'LinkedIn',
@@ -205,12 +211,12 @@ export function ContactChapter({
                 },
                 {
                   name: 'LeetCode',
-                  handle: '70+ Problems Solved · shamir0829',
+                  handle: `${PORTFOLIO_PROFILE.codingStats.leetcodeSolved} Problems · shamir0829`,
                   href: PORTFOLIO_PROFILE.links.leetcode,
                 },
                 {
                   name: 'SkillRack',
-                  handle: '368+ Problems Solved · Verified Profile',
+                  handle: `${PORTFOLIO_PROFILE.codingStats.skillrackSolved} Problems · Verified`,
                   href: PORTFOLIO_PROFILE.links.skillrack,
                 },
               ].map((profile) => (
@@ -219,38 +225,40 @@ export function ContactChapter({
                   href={profile.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group py-4 px-2 flex items-center justify-between gap-4 hover:bg-white/[0.03] transition-colors"
+                  className="group rounded-2xl p-4 bg-[#22060E]/75 border border-[#F6EEDF]/14 hover:border-[#F6EEDF]/34 hover:bg-[#3A0C1A]/85 flex flex-col justify-between gap-3 transition-all"
                 >
-                  <div>
-                    <span className="font-display text-lg font-extrabold text-[#F6F8FB] group-hover:text-white block">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-display text-2xl font-bold tracking-[0.02em] text-[#F6EEDF] group-hover:text-[#E8CCA0] transition-colors">
                       {profile.name}
                     </span>
-                    <span className="text-xs text-[#9CA5B7]">{profile.handle}</span>
+                    <ArrowUpRight className="w-4 h-4 text-[#E8CCA0] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-[#C8D0DE] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                  <span className="text-xs text-[#DECDBB] truncate">
+                    {profile.handle}
+                  </span>
                 </a>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Quiet closing colophon */}
-        <div className="mt-20 pt-8 border-t border-[#C8D0DE]/14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#8E97A8]">
+        {/* Quiet blended closing colophon */}
+        <div className="mt-10 pt-6 border-t border-[#F6EEDF]/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#DECDBB]/80">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="text-[#F6F8FB] font-semibold">{PORTFOLIO_PROFILE.legalName}</span>
-            <span aria-hidden="true" className="text-[#565F70]">·</span>
+            <span className="text-[#F6EEDF] font-semibold">{PORTFOLIO_PROFILE.legalName}</span>
+            <span aria-hidden="true" className="text-[#E8CCA0]">·</span>
             <span>{PORTFOLIO_PROFILE.concept}</span>
-            <span aria-hidden="true" className="text-[#565F70]">·</span>
+            <span aria-hidden="true" className="text-[#E8CCA0]">·</span>
             <span>{PORTFOLIO_PROFILE.location}</span>
           </div>
 
           <button
             type="button"
             onClick={onScrollTop}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#D4DAE5] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#DECDBB] hover:text-[#F6EEDF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span>Return to Chapter 00</span>
-            <ArrowUp className="w-3.5 h-3.5" />
+            <span>Return to Top</span>
+            <ArrowUp className="w-3.5 h-3.5 text-[#E8CCA0]" />
           </button>
         </div>
       </div>

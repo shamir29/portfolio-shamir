@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CHAPTERS, type ProjectItem } from './data/portfolio';
-import { cinemaAudio } from './utils/ambientAudio';
 import { CinematicBackdrop } from './components/CinematicBackdrop';
 import { FloatingNav } from './components/FloatingNav';
 import { ChapterRail } from './components/ChapterRail';
@@ -31,7 +30,6 @@ export default function App() {
   const [forceSkipIntro, setForceSkipIntro] = useState<boolean>(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [recruiterOpen, setRecruiterOpen] = useState<boolean>(false);
-  const [audioPlaying, setAudioPlaying] = useState<boolean>(false);
 
   // React to OS reduced-motion preference changes
   useEffect(() => {
@@ -65,13 +63,6 @@ export default function App() {
     };
   }, []);
 
-  // Clean up Web Audio context on unmount
-  useEffect(() => {
-    return () => {
-      cinemaAudio.dispose();
-    };
-  }, []);
-
   const handleNavigate = useCallback(
     (chapterId: string) => {
       if (!introComplete) {
@@ -98,13 +89,8 @@ export default function App() {
     setIntroComplete(true);
   }, []);
 
-  const handleToggleAudio = useCallback(async () => {
-    const playing = await cinemaAudio.toggle();
-    setAudioPlaying(playing);
-  }, []);
-
   return (
-    <div className="relative min-h-screen bg-[#E2E6EE] text-[#090B10] selection:bg-[#0B0D13] selection:text-[#F6F8FB]">
+    <div className="relative min-h-screen bg-[#2B0812] text-[#F6EEDF] selection:bg-[#F6EEDF] selection:text-[#2B0812]">
       <CinematicBackdrop reducedMotion={reducedMotion} />
 
       <a
@@ -113,7 +99,7 @@ export default function App() {
           e.preventDefault();
           handleNavigate('chapter-01');
         }}
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-[#14171F] focus:text-[#F5F6F8] focus:text-xs focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#F6EEDF] focus:text-[#2B0812] focus:text-xs focus:font-semibold"
       >
         Skip to main content
       </a>
@@ -129,8 +115,6 @@ export default function App() {
       <ChapterRail
         activeChapter={activeChapter}
         onNavigate={handleNavigate}
-        audioPlaying={audioPlaying}
-        onToggleAudio={handleToggleAudio}
       />
 
       <main className="no-print relative z-10">

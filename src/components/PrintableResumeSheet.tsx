@@ -116,7 +116,7 @@ export function PrintableResumeSheet() {
         </h2>
         <ul className="list-disc pl-4 text-xs space-y-0.5">
           <li>
-            Solved 430+ coding problems across LeetCode (70+) and SkillRack (368+).
+            Solved 510+ coding problems across LeetCode (150+) and SkillRack (368+).
           </li>
           {certifications.map((cert) => (
             <li key={cert.id}>

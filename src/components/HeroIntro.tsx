@@ -55,17 +55,17 @@ export function HeroIntro({
 
       gsap.set(curtainRef.current, { opacity: 1 });
       gsap.set(portraitImgRef.current, { opacity: 0, scale: 1.045 });
-      gsap.set('[data-hero-reveal="name"]', { opacity: 0, y: 44 });
-      gsap.set('[data-hero-reveal="role"]', { opacity: 0, y: 16 });
+      gsap.set('[data-hero-reveal="name"]', { opacity: 0, y: 40 });
+      gsap.set('[data-hero-reveal="role"]', { opacity: 0, y: 14 });
       gsap.set('[data-hero-reveal="rule"]', { scaleX: 0, transformOrigin: 'left center' });
-      gsap.set('[data-hero-reveal="statement"]', { opacity: 0, y: 20 });
+      gsap.set('[data-hero-reveal="statement"]', { opacity: 0, y: 18 });
       gsap.set('[data-hero-reveal="support"]', { opacity: 0, y: 14 });
       gsap.set('[data-hero-reveal="actions"]', { opacity: 0, y: 14 });
       gsap.set('[data-hero-reveal="scroll"]', { opacity: 0, y: 10 });
 
       tl.to(curtainRef.current, {
         opacity: 0,
-        duration: 0.72,
+        duration: 0.65,
         ease: 'power2.inOut',
         onComplete: () => {
           if (curtainRef.current) {
@@ -78,74 +78,74 @@ export function HeroIntro({
           {
             opacity: 1,
             scale: 1,
-            duration: 1.35,
+            duration: 1.25,
             ease: 'power2.out',
           },
-          0.16
+          0.14
         )
         .to(
           '[data-hero-reveal="name"]',
           {
             opacity: 1,
             y: 0,
-            duration: 0.9,
-            stagger: 0.1,
+            duration: 0.85,
+            stagger: 0.09,
           },
-          0.62
+          0.52
         )
         .to(
           '[data-hero-reveal="role"]',
           {
             opacity: 1,
             y: 0,
-            duration: 0.65,
+            duration: 0.6,
           },
-          1.02
+          0.9
         )
         .to(
           '[data-hero-reveal="rule"]',
           {
             scaleX: 1,
-            duration: 0.8,
+            duration: 0.75,
             ease: 'power3.out',
           },
-          1.18
+          1.06
         )
         .to(
           '[data-hero-reveal="statement"]',
           {
             opacity: 1,
             y: 0,
-            duration: 0.75,
+            duration: 0.7,
           },
-          1.32
+          1.18
         )
         .to(
           '[data-hero-reveal="support"]',
           {
             opacity: 1,
             y: 0,
-            duration: 0.65,
+            duration: 0.6,
           },
-          1.56
+          1.4
         )
         .to(
           '[data-hero-reveal="actions"]',
           {
             opacity: 1,
             y: 0,
-            duration: 0.6,
+            duration: 0.55,
           },
-          1.78
+          1.58
         )
         .to(
           '[data-hero-reveal="scroll"]',
           {
             opacity: 1,
             y: 0,
-            duration: 0.55,
+            duration: 0.5,
           },
-          2.02
+          1.78
         );
 
       if (portraitWrapRef.current) {
@@ -200,11 +200,11 @@ export function HeroIntro({
       aria-label="Chapter 00: Introduction"
       className="relative min-h-[100svh] w-full overflow-hidden bg-transparent flex flex-col justify-between"
     >
-      {/* Opening deep-obsidian-to-platinum cinema fade curtain */}
+      {/* Opening deep burgundy curtain */}
       <div
         ref={curtainRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-20 bg-[#0B0D13]"
+        className="pointer-events-none fixed inset-0 z-20 bg-[#2B0812]"
       />
 
       {/* Skip Intro control */}
@@ -212,7 +212,7 @@ export function HeroIntro({
         <button
           type="button"
           onClick={handleSkipIntro}
-          className="no-print fixed bottom-5 left-5 sm:bottom-7 sm:left-8 z-50 min-h-[42px] px-4 py-2 bg-[#0B0D13] border border-[#C8D0DE]/45 text-xs font-semibold tracking-[0.04em] text-[#F4F6FA] hover:bg-[#191E29] silver-glow transition-colors cursor-pointer"
+          className="apple-glass-secondary no-print fixed bottom-5 left-5 sm:bottom-7 sm:left-8 z-50 min-h-[42px] px-4 py-2 rounded-full text-xs font-medium tracking-[0.03em] cursor-pointer"
         >
           Skip Intro
         </button>
@@ -220,29 +220,29 @@ export function HeroIntro({
 
       {/* Main full-screen editorial composition */}
       <div className="relative z-10 mx-auto flex-1 w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-6 pt-22 lg:pt-16 pb-6 px-5 sm:px-8 lg:px-12">
-        {/* Left high-contrast editorial identity column */}
+        {/* Left high-contrast Thunder + Open Sauce editorial column */}
         <div className="order-2 lg:order-1 lg:col-span-6 flex flex-col justify-center relative z-20">
           <div
             data-hero-reveal="role"
-            className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-[#4E5666] mb-6"
+            className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#DECDBB] mb-5"
           >
-            <span className="font-mono-tabular text-[#090B10]">
+            <span className="font-mono-tabular font-semibold text-[#E8CCA0]">
               Chapter 00
             </span>
-            <span aria-hidden="true" className="text-[#8E97A8]">·</span>
-            <span className="text-[#232834]">{PORTFOLIO_PROFILE.concept}</span>
-            <span aria-hidden="true" className="text-[#8E97A8]">·</span>
+            <span aria-hidden="true" className="text-[#D96B84]">·</span>
+            <span className="text-[#F6EEDF]">{PORTFOLIO_PROFILE.concept}</span>
+            <span aria-hidden="true" className="text-[#D96B84]">·</span>
             <span>{PORTFOLIO_PROFILE.location}</span>
           </div>
 
           <div className="overflow-hidden">
-            <h1 className="font-display text-[3.25rem] sm:text-6xl lg:text-[5.2rem] font-black tracking-[-0.04em] leading-[0.95] text-[#090B10] balance">
+            <h1 className="font-display text-[4.4rem] sm:text-[5.8rem] lg:text-[7rem] font-extrabold tracking-[0.02em] leading-[0.88] text-[#F6EEDF] balance">
               <span data-hero-reveal="name" className="block">
                 Mohamed
               </span>
               <span
                 data-hero-reveal="name"
-                className="block text-[#5A6374]"
+                className="block bg-gradient-to-r from-[#F6EEDF] via-[#E8CCA0] to-[#DECDBB] bg-clip-text text-transparent"
               >
                 Shamir
               </span>
@@ -251,7 +251,7 @@ export function HeroIntro({
 
           <p
             data-hero-reveal="role"
-            className="mt-5 font-mono-tabular text-xs sm:text-sm font-bold tracking-[0.18em] text-[#1D222D]"
+            className="mt-5 font-mono-tabular text-xs sm:text-sm font-semibold tracking-[0.18em] text-[#E8CCA0]"
           >
             AI Full Stack Developer
           </p>
@@ -259,37 +259,37 @@ export function HeroIntro({
           <div
             data-hero-reveal="rule"
             aria-hidden="true"
-            className="my-7 h-[2px] w-28 bg-[#090B10] shadow-[0_0_16px_rgba(164,174,192,0.95)]"
+            className="my-6 h-[2px] w-28 rounded-full bg-gradient-to-r from-[#F6EEDF] via-[#E8CCA0] to-transparent"
           />
 
           <p
             data-hero-reveal="statement"
-            className="font-display text-xl sm:text-2xl lg:text-[1.82rem] font-extrabold leading-[1.28] tracking-[-0.022em] text-[#090B10] max-w-[34ch] balance"
+            className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold leading-[1.06] tracking-[0.015em] text-[#F6EEDF] max-w-[30ch] balance"
           >
             {PORTFOLIO_PROFILE.heroStatementLine1}
             <br />
-            <span className="text-[#3C4352]">{PORTFOLIO_PROFILE.heroStatementLine2}</span>
+            <span className="text-[#E8CCA0]">{PORTFOLIO_PROFILE.heroStatementLine2}</span>
           </p>
 
           <p
             data-hero-reveal="support"
-            className="mt-5 text-[15px] leading-[1.74] text-[#424957] max-w-[48ch]"
+            className="mt-4 text-[15px] leading-[1.72] text-[#DECDBB] max-w-[46ch]"
           >
             {PORTFOLIO_PROFILE.supportingText}
           </p>
 
           <div
             data-hero-reveal="actions"
-            className="mt-9 flex flex-wrap items-center gap-4"
+            className="mt-8 flex flex-wrap items-center gap-4"
           >
             <MagneticWrap disabled={reducedMotion}>
               <button
                 type="button"
                 onClick={onExploreWork}
-                className="group relative overflow-hidden inline-flex items-center justify-center gap-2.5 min-h-[50px] px-7 py-3 text-sm font-semibold text-[#F6F8FB] bg-[#0B0D13] hover:bg-[#191E2A] border border-[#C8D0DE]/35 silver-glow-strong transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+                className="apple-glass-primary group inline-flex items-center justify-center gap-2.5 min-h-[50px] px-7 py-3 rounded-full text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Explore My Work</span>
-                <ArrowRight className="w-4 h-4 text-[#C8D0DE] transition-transform duration-200 group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4 text-[#E8CCA0] transition-transform duration-200 group-hover:translate-x-1" />
               </button>
             </MagneticWrap>
 
@@ -297,44 +297,51 @@ export function HeroIntro({
               <a
                 href={PORTFOLIO_PROFILE.resumePdfPath}
                 download={PORTFOLIO_PROFILE.resumeFileName}
-                className="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-6 py-3 text-sm font-semibold text-[#090B10] border border-[#090B10]/25 bg-[#EFF2F6]/85 hover:bg-[#F7F9FC] hover:border-[#090B10]/60 silver-glow transition-all duration-200 whitespace-nowrap shrink-0"
+                className="apple-glass-secondary inline-flex items-center justify-center gap-2.5 min-h-[50px] px-6 py-3 rounded-full text-sm font-medium whitespace-nowrap shrink-0"
               >
-                <Download className="w-4 h-4 text-[#343A47]" />
+                <Download className="w-4 h-4 text-[#E8CCA0]" />
                 <span>Download Resume</span>
               </a>
             </MagneticWrap>
           </div>
         </div>
 
-        {/* Right borderless seamlessly blended studio portrait — zero rectangular box, 100% crisp subject opacity */}
+        {/* Right borderless seamlessly blended deep-burgundy studio portrait */}
         <div className="order-1 lg:order-2 lg:col-span-6 relative flex items-end justify-center lg:justify-end">
-          {/* Pure luminous silver rim halo behind portrait silhouette */}
+          {/* Subtle matching deep-burgundy & soft cream studio backlight */}
           <div
             ref={lightRingRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-4 inset-y-8 rounded-full blur-[78px] opacity-95"
+            className="pointer-events-none absolute inset-x-0 inset-y-4 rounded-full blur-[96px] opacity-85"
             style={{
               background:
-                'radial-gradient(circle at 52% 42%, rgba(255, 255, 255, 0.92) 0%, rgba(196, 204, 218, 0.58) 48%, transparent 74%)',
+                'radial-gradient(circle at 50% 44%, rgba(102, 20, 44, 0.42) 0%, rgba(43, 8, 18, 0.25) 52%, transparent 76%)',
             }}
           />
 
           <div
             ref={portraitWrapRef}
-            className="portrait-seamless-blend relative z-10 w-full max-w-[540px] lg:max-w-[580px] aspect-[3/4] will-change-transform"
+            className="relative z-10 w-full max-w-[480px] lg:max-w-[520px] aspect-[3/4] rounded-3xl overflow-hidden border border-[#F6EEDF]/18 shadow-[0_28px_64px_-20px_rgba(12,2,5,0.82)] will-change-transform"
           >
             {!portraitError ? (
-              <img
-                ref={portraitImgRef}
-                src={PORTFOLIO_PROFILE.portraitPath}
-                alt="Standing studio portrait of Mohamed Shamir, AI Full Stack Developer"
-                referrerPolicy="no-referrer"
-                onError={() => setPortraitError(true)}
-                className="w-full h-full object-cover object-[50%_12%] opacity-100 contrast-[1.04] will-change-transform select-none"
-              />
+              <>
+                <img
+                  ref={portraitImgRef}
+                  src={PORTFOLIO_PROFILE.portraitPath}
+                  alt="Standing studio portrait of Mohamed Shamir, AI Full Stack Developer"
+                  referrerPolicy="no-referrer"
+                  onError={() => setPortraitError(true)}
+                  className="w-full h-full object-cover object-[50%_10%] opacity-100 will-change-transform select-none"
+                />
+                {/* Soft bottom burgundy fade to integrate smoothly into the hero */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#2B0812]/80 via-[#2B0812]/25 to-transparent"
+                />
+              </>
             ) : (
-              <div className="w-full h-full bg-[#D8DEE8] flex items-center justify-center">
-                <span className="font-display text-2xl font-bold text-[#343A47]">
+              <div className="w-full h-full burgundy-surface flex items-center justify-center">
+                <span className="font-display text-3xl font-bold text-[#F6EEDF]">
                   {PORTFOLIO_PROFILE.name}
                 </span>
               </div>
@@ -343,22 +350,22 @@ export function HeroIntro({
         </div>
       </div>
 
-      {/* High-contrast Obsidian Architectural Credential Bar anchoring bottom of Hero */}
+      {/* Rounded satin burgundy-cream credential bar */}
       <div
         data-hero-reveal="scroll"
-        className="relative z-20 w-full bg-[#0B0D13] border-t border-[#C8D0DE]/20 text-[#F4F6FA]"
+        className="relative z-20 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12 pb-6"
       >
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 py-4 flex items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#A2ABB9]">
-            <span className="font-mono-tabular font-semibold text-[#F6F8FB]">
-              430+ Problems Solved
+        <div className="burgundy-surface-warm rounded-2xl px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#DECDBB]">
+            <span className="font-mono-tabular font-semibold text-[#F6EEDF]">
+              {PORTFOLIO_PROFILE.codingStats.totalSolved} Problems Solved
             </span>
-            <span aria-hidden="true" className="text-[#565F70]">·</span>
-            <span className="text-[#D4DAE5]">6 Full-Stack &amp; AI Builds</span>
-            <span aria-hidden="true" className="text-[#565F70] hidden sm:inline">·</span>
-            <span className="hidden sm:inline text-[#A2ABB9]">
-              Sri Eshwar College of Engineering
+            <span aria-hidden="true" className="text-[#D96B84]">·</span>
+            <span className="font-mono-tabular font-semibold text-[#E8CCA0]">
+              {PORTFOLIO_PROFILE.codingStats.leetcodeSolved} LeetCode
             </span>
+            <span aria-hidden="true" className="text-[#D96B84]">·</span>
+            <span className="text-[#DECDBB]">6 Full-Stack &amp; AI Builds</span>
           </div>
 
           <a
@@ -368,10 +375,10 @@ export function HeroIntro({
               const target = document.getElementById('chapter-01');
               target?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
             }}
-            className="group inline-flex items-center gap-2 text-xs font-semibold text-[#F6F8FB] hover:text-[#C8D0DE] transition-colors whitespace-nowrap shrink-0"
+            className="group inline-flex items-center gap-2 text-xs font-semibold text-[#F6EEDF] hover:text-[#E8CCA0] transition-colors whitespace-nowrap shrink-0"
           >
             <span>Begin Chapter 01</span>
-            <ArrowDown className="w-3.5 h-3.5 text-[#C8D0DE] transition-transform duration-200 group-hover:translate-y-0.5" />
+            <ArrowDown className="w-3.5 h-3.5 text-[#E8CCA0] transition-transform duration-200 group-hover:translate-y-0.5" />
           </a>
         </div>
       </div>

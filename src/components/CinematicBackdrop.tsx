@@ -11,14 +11,12 @@ interface Particle {
   vy: number;
   r: number;
   alpha: number;
+  isWarmCream: boolean;
 }
 
 /**
- * High-craft cool-platinum studio backdrop (#E2E6EE — matches the blended hero portrait studio sweep):
- * - Single-color brushed silver particle network
- * - Soft sculpted silver-pearl atmospheric lighting (zero blue/violet washes)
- * - Subtle architectural paper/film grain
- * - Desktop mouse-responsive silver sheen
+ * Rich deep burgundy canvas (#2B0812) with subtle velvet depth,
+ * understated warm cream constellation particles, and desktop cursor warmth.
  */
 export function CinematicBackdrop({ reducedMotion }: CinematicBackdropProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -52,20 +50,21 @@ export function CinematicBackdrop({ reducedMotion }: CinematicBackdropProps) {
 
     const particleCount = reducedMotion
       ? isMobile
-        ? 14
-        : 24
+        ? 12
+        : 20
       : isMobile
-        ? 18
-        : 44;
-    const maxDistance = isMobile ? 105 : 148;
+        ? 14
+        : 34;
+    const maxDistance = isMobile ? 100 : 140;
 
-    const particles: Particle[] = Array.from({ length: particleCount }, () => ({
+    const particles: Particle[] = Array.from({ length: particleCount }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * (isMobile ? 0.14 : 0.2),
-      vy: (Math.random() - 0.5) * (isMobile ? 0.14 : 0.2),
-      r: Math.random() * 1.35 + 0.65,
-      alpha: Math.random() * 0.2 + 0.12,
+      vx: (Math.random() - 0.5) * (isMobile ? 0.14 : 0.18),
+      vy: (Math.random() - 0.5) * (isMobile ? 0.14 : 0.18),
+      r: Math.random() * 1.25 + 0.6,
+      alpha: Math.random() * 0.22 + 0.12,
+      isWarmCream: idx % 3 === 0,
     }));
 
     const pointer = { x: width * 0.5, y: height * 0.4, active: false };
@@ -100,9 +99,12 @@ export function CinematicBackdrop({ reducedMotion }: CinematicBackdropProps) {
           const distSq = dx * dx + dy * dy;
           if (distSq < maxDistance * maxDistance) {
             const dist = Math.sqrt(distSq);
-            const lineAlpha = (1 - dist / maxDistance) * 0.13;
-            ctx.strokeStyle = `rgba(92, 100, 116, ${lineAlpha})`;
-            ctx.lineWidth = 0.75;
+            const lineAlpha = (1 - dist / maxDistance) * 0.12;
+            ctx.strokeStyle =
+              p.isWarmCream && q.isWarmCream
+                ? `rgba(246, 238, 223, ${lineAlpha * 1.15})`
+                : `rgba(232, 204, 160, ${lineAlpha * 0.9})`;
+            ctx.lineWidth = 0.7;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
@@ -116,8 +118,8 @@ export function CinematicBackdrop({ reducedMotion }: CinematicBackdropProps) {
           const mdy = p.y - smoothPointer.y;
           const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
           if (mDist < 190) {
-            boost = (1 - mDist / 190) * 0.25;
-            ctx.strokeStyle = `rgba(104, 112, 128, ${(1 - mDist / 190) * 0.16})`;
+            boost = (1 - mDist / 190) * 0.3;
+            ctx.strokeStyle = `rgba(246, 238, 223, ${(1 - mDist / 190) * 0.18})`;
             ctx.lineWidth = 0.7;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -126,7 +128,9 @@ export function CinematicBackdrop({ reducedMotion }: CinematicBackdropProps) {
           }
         }
 
-        ctx.fillStyle = `rgba(88, 96, 112, ${Math.min(0.55, p.alpha + boost)})`;
+        ctx.fillStyle = p.isWarmCream
+          ? `rgba(246, 238, 223, ${Math.min(0.7, p.alpha + boost)})`
+          : `rgba(232, 204, 160, ${Math.min(0.6, p.alpha + boost)})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
@@ -190,45 +194,49 @@ export function CinematicBackdrop({ reducedMotion }: CinematicBackdropProps) {
   return (
     <div
       aria-hidden="true"
-      className="no-print pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#E2E6EE]"
+      className="no-print pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#2B0812]"
+      style={{
+        background:
+          'radial-gradient(ellipse 90% 70% at 70% 15%, rgba(92, 20, 42, 0.72) 0%, rgba(52, 11, 24, 0.88) 48%, #22060E 100%)',
+      }}
     >
-      {/* Sculpted cool-silver architectural light sweep */}
+      {/* Slow atmospheric velvet burgundy & subtle warm champagne glows */}
       <div
-        className={`absolute -top-[18%] -left-[10%] h-[68vh] w-[62vw] rounded-full opacity-80 blur-[120px] ${
+        className={`absolute -top-[16%] -left-[10%] h-[68vh] w-[62vw] rounded-full opacity-75 blur-[130px] ${
           reducedMotion ? '' : 'animate-aurora-a'
         }`}
         style={{
           background:
-            'radial-gradient(circle at 45% 45%, rgba(255, 255, 255, 0.78) 0%, rgba(212, 218, 228, 0.45) 48%, transparent 74%)',
+            'radial-gradient(circle at 45% 45%, rgba(124, 26, 54, 0.44) 0%, rgba(64, 14, 29, 0.3) 50%, transparent 76%)',
         }}
       />
       <div
-        className={`absolute top-[30%] -right-[12%] h-[66vh] w-[58vw] rounded-full opacity-70 blur-[130px] ${
+        className={`absolute top-[40%] -right-[10%] h-[66vh] w-[58vw] rounded-full opacity-65 blur-[140px] ${
           reducedMotion ? '' : 'animate-aurora-b'
         }`}
         style={{
           background:
-            'radial-gradient(circle at 50% 50%, rgba(182, 190, 204, 0.5) 0%, rgba(224, 228, 236, 0.35) 52%, transparent 76%)',
+            'radial-gradient(circle at 50% 50%, rgba(112, 22, 48, 0.36) 0%, rgba(232, 204, 160, 0.08) 50%, transparent 76%)',
         }}
       />
 
-      {/* Single-color brushed silver particle network */}
-      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full opacity-75" />
+      {/* Warm cream & champagne subtle constellation network */}
+      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full opacity-70" />
 
-      {/* Desktop mouse-responsive luminous silver spotlight */}
+      {/* Desktop mouse-responsive soft cream warmth */}
       {!reducedMotion && (
         <div
           ref={cursorGlowRef}
           className="hidden lg:block fixed top-0 left-0 h-[560px] w-[560px] rounded-full opacity-0 transition-opacity duration-500 will-change-transform"
           style={{
             background:
-              'radial-gradient(circle, rgba(255, 255, 255, 0.62) 0%, rgba(196, 204, 218, 0.24) 38%, transparent 70%)',
+              'radial-gradient(circle, rgba(246, 238, 223, 0.09) 0%, rgba(184, 56, 82, 0.08) 42%, transparent 70%)',
           }}
         />
       )}
 
-      {/* Subtle architectural paper/film grain */}
-      <div className="film-grain-layer absolute inset-0 opacity-[0.04]" />
+      {/* Subtle cinema film grain */}
+      <div className="film-grain-layer absolute inset-0 opacity-[0.035]" />
     </div>
   );
 }

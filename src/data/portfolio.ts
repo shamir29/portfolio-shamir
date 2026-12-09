@@ -90,7 +90,7 @@ export const PORTFOLIO_PROFILE = {
   heroStatementLine2: 'I build experiences that move ideas forward.',
   supportingText:
     'Exploring the intersection of software engineering, artificial intelligence and real-world innovation.',
-  portraitPath: '/src/assets/images/hero_blended_studio_portrait_1796811252184.jpg',
+  portraitPath: '/src/assets/images/hero_burgundy_standing_portrait_1796835357392.jpg',
   resumePdfPath: '/assets/aistudio/MOHAMED_SHAMIR_RESUME_445345b1.pdf',
   resumeFileName: 'Mohamed_Shamir_Resume.pdf',
   email: 'mohamedshamir45@gmail.com',
@@ -104,8 +104,8 @@ export const PORTFOLIO_PROFILE = {
       'https://www.skillrack.com/faces/resume.xhtml?id=551338&key=464000ee0026ddcb3b74ef37e463630f20c041d3',
   },
   codingStats: {
-    totalSolved: '430+',
-    leetcodeSolved: '70+',
+    totalSolved: '510+',
+    leetcodeSolved: '150+',
     skillrackSolved: '368+',
     fullStackApps: '3+',
   },
@@ -303,7 +303,7 @@ export const SKILLS: SkillItem[] = [
   {
     name: 'DSA & OOPS',
     category: 'CS Foundations',
-    role: '430+ solved problems across LeetCode and SkillRack with clean object-oriented design.',
+    role: '510+ solved problems across LeetCode (150+) and SkillRack (368+) with clean object-oriented design.',
   },
   {
     name: 'DBMS, OS, CN & System Design',
@@ -322,9 +322,9 @@ export const PROJECTS: ProjectItem[] = [
     category: 'AI Platform · Full Stack',
     summary:
       'An AI-powered student internship management and educational platform that streamlines internship applications, AI-based resume analysis, recruiter collaboration, and progress tracking through secure role-based access.',
-    image: '/src/assets/images/showcase_eduverse_ai_1796800989229.jpg',
-    imageAlt: 'Eduverse AI monochrome dark product interface showing AI resume analysis and applicant pipeline',
-    isPlaceholderVisual: true,
+    image: '/src/assets/images/eduverse_colorful_ui_1796834293525.jpg',
+    imageAlt: 'Eduverse AI colorful web dashboard showing AI resume match score, active internship applications, and Gemini AI feedback',
+    isPlaceholderVisual: false,
     techStack: [
       'Next.js',
       'React',
@@ -372,9 +372,9 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Security Engineering · AI',
     summary:
       'An automated GitHub pull request security reviewer combining deterministic Semgrep static analysis with Gemini AI contextual reasoning inside a Java Spring Boot pipeline.',
-    image: '/src/assets/images/showcase_securepr_1796800990187.jpg',
-    imageAlt: 'SecurePR monochrome dark pull request security workspace displaying diff annotations and findings',
-    isPlaceholderVisual: true,
+    image: '/src/assets/images/securepr_colorful_ui_1796834293037.jpg',
+    imageAlt: 'SecurePR colorful code review interface displaying pull request diffs, vulnerability alerts, Semgrep rules, and AI remediation patches',
+    isPlaceholderVisual: false,
     techStack: ['Java', 'Spring Boot', 'Semgrep', 'Gemini AI'],
     problemStatement:
       'Manual security code reviews struggle to keep pace with rapid pull request velocity, while standalone static analyzers often emit noisy findings lacking actionable developer context.',
@@ -412,9 +412,9 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Full Stack · Transactional UX',
     summary:
       'An advanced movie booking experience featuring title discovery, showtime browsing, interactive auditorium seat selection, reservation workflows, and full backend integration.',
-    image: '/src/assets/images/showcase_movie_booking_1796800999841.jpg',
-    imageAlt: 'Movie Ticket Booking Platform monochrome dark UI showcasing interactive theater seat selection map',
-    isPlaceholderVisual: true,
+    image: '/src/assets/images/movie_booking_colorful_ui_1796834293768.jpg',
+    imageAlt: 'Movie Ticket Booking Platform colorful cinema UI showcasing movie posters, interactive seat selection map, and order summary',
+    isPlaceholderVisual: false,
     techStack: ['React', 'TypeScript', 'Java', 'Spring Boot', 'MySQL'],
     problemStatement:
       'Booking cinema tickets requires synchronized seat availability, low-friction showtime filtering, and reliable reservation confirmation so two users never collide on the same seat.',
@@ -452,9 +452,9 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Enterprise Systems · Full Stack',
     summary:
       'A centralized academic workflow platform unifying student attendance tracking, examination marks, fee records, and course information on a React, Java Spring Boot, and MySQL foundation.',
-    image: '/src/assets/images/showcase_enterprise_erp_1796800992587.jpg',
-    imageAlt: 'Enterprise ERP Platform monochrome dark academic dashboard showing course schedules, attendance, marks, and fees',
-    isPlaceholderVisual: true,
+    image: '/src/assets/images/enterprise_erp_colorful_ui_1796834294885.jpg',
+    imageAlt: 'Enterprise ERP Platform colorful academic dashboard showing tuition metrics, attendance rings, exam scores, and weekly course schedules',
+    isPlaceholderVisual: false,
     techStack: ['React', 'Java', 'Spring Boot', 'MySQL'],
     problemStatement:
       'Academic institutions routinely split attendance sheets, exam grades, tuition statements, and course catalogs across fragmented portals—creating administrative friction for both students and faculty.',
@@ -489,9 +489,9 @@ export const PROJECTS: ProjectItem[] = [
     category: 'MERN Stack · Reservations',
     summary:
       'A full-stack ship booking platform built to replace manual ticket reservations by enabling travelers to search maritime routes, inspect vessel schedules, securely book tickets, and manage reservations.',
-    image: '/src/assets/images/showcase_ship_booking_1796800991523.jpg',
-    imageAlt: 'Ship Booking Platform monochrome dark maritime interface showing sea routes and vessel departure schedules',
-    isPlaceholderVisual: true,
+    image: '/src/assets/images/ship_booking_colorful_ui_1796834297953.jpg',
+    imageAlt: 'Ship Booking Platform colorful maritime booking interface displaying interactive sea route map, vessel departures, and cabin reservations',
+    isPlaceholderVisual: false,
     techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
     problemStatement:
       'Manual maritime ticket reservation processes create scheduling bottlenecks, limited route transparency, and cumbersome booking modifications for passengers and operators.',
@@ -526,9 +526,9 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Real-Time Systems · Spring Boot',
     summary:
       'A real-time messaging application engineered with Spring Boot, JWT authentication, and WebSockets supporting instant direct messaging, group chat rooms, and file sharing.',
-    image: '/src/assets/images/showcase_realtime_chat_1796800993047.jpg',
-    imageAlt: 'Real-Time Chat Platform monochrome dark messaging workspace displaying group channels and shared files',
-    isPlaceholderVisual: true,
+    image: '/src/assets/images/realtime_chat_colorful_ui_1796834297007.jpg',
+    imageAlt: 'Real-Time Chat Platform colorful messaging workspace showing group channels, active members, chat threads, and shared files',
+    isPlaceholderVisual: false,
     techStack: ['Java', 'Spring Boot', 'WebSockets', 'JWT Auth', 'HTML', 'CSS', 'JavaScript'],
     problemStatement:
       'Traditional HTTP polling introduces unnecessary latency and server overhead for conversational apps that require instant message delivery, shared rooms, and authenticated sessions.',
@@ -647,11 +647,11 @@ export const MILESTONES: MilestoneItem[] = [
     id: 'ms-coding-progress',
     period: 'Ongoing',
     category: 'Coding Progress',
-    title: '430+ Algorithmic Problems Solved',
-    organization: 'LeetCode (70+) & SkillRack (368+)',
+    title: '510+ Algorithmic Problems Solved',
+    organization: 'LeetCode (150+) & SkillRack (368+)',
     detail:
       'Consistent daily practice in Data Structures, Algorithms, OOPS, and problem decomposition across competitive and structured platforms.',
-    metric: '430+ Solved',
+    metric: '510+ Solved',
     link: {
       label: 'View LeetCode Profile',
       url: PORTFOLIO_PROFILE.links.leetcode,
