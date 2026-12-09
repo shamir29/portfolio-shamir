@@ -1,0 +1,370 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #e2e6ee;
+  --color-canvas-alt: #d8dee8;
+  --color-obsidian: #0b0d13;
+  --color-obsidian-soft: #121620;
+  --color-surface: #eff2f6;
+  --color-ink: #090b10;
+  --color-ink-secondary: #343a47;
+  --color-ink-muted: #586070;
+  --color-silver: #9aa3b4;
+  --color-silver-bright: #d4dae5;
+  --color-silver-deep: #646d7e;
+  --color-hairline: rgba(9, 11, 16, 0.12);
+  --color-hairline-strong: rgba(9, 11, 16, 0.24);
+}
+
+:root {
+  color-scheme: light;
+  --background: #e2e6ee;
+  --surface-elevated: #eff2f6;
+  --foreground: #090b10;
+  --silver-metallic: #8f98aa;
+  --silver-glow: rgba(182, 190, 206, 0.6);
+  --border-hairline: rgba(9, 11, 16, 0.12);
+}
+
+html {
+  background-color: #e2e6ee;
+  color: #090b10;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  background-color: #e2e6ee;
+  color: #090b10;
+  font-family: var(--font-sans);
+  letter-spacing: 0.005em;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.balance {
+  text-wrap: balance;
+}
+
+/* Single-color brushed silver editorial rules (light & dark contrast variants) */
+.silver-rule {
+  background: linear-gradient(
+    90deg,
+    rgba(9, 11, 16, 0.24) 0%,
+    rgba(124, 134, 152, 0.72) 32%,
+    rgba(255, 255, 255, 0.92) 52%,
+    rgba(124, 134, 152, 0.45) 76%,
+    rgba(124, 134, 152, 0.08) 100%
+  );
+}
+
+.silver-rule-dark {
+  background: linear-gradient(
+    90deg,
+    rgba(218, 224, 236, 0.55) 0%,
+    rgba(255, 255, 255, 0.85) 28%,
+    rgba(164, 174, 192, 0.4) 64%,
+    rgba(164, 174, 192, 0.06) 100%
+  );
+}
+
+/* Single-color metallic silver glow utilities */
+.silver-glow {
+  box-shadow:
+    0 14px 36px -14px rgba(9, 11, 16, 0.22),
+    0 0 28px rgba(200, 208, 222, 0.62);
+}
+
+.silver-glow-strong {
+  box-shadow:
+    0 24px 56px -18px rgba(9, 11, 16, 0.34),
+    0 0 42px rgba(216, 222, 234, 0.85);
+}
+
+.silver-glow-dark {
+  box-shadow:
+    0 22px 54px -20px rgba(0, 0, 0, 0.82),
+    0 0 34px -8px rgba(212, 220, 234, 0.24);
+}
+
+.silver-glow-dark-strong {
+  box-shadow:
+    0 28px 68px -18px rgba(0, 0, 0, 0.92),
+    0 0 48px -6px rgba(226, 232, 244, 0.34);
+}
+
+/* Seamless edge-feathered portrait blending into the cool-platinum studio canvas */
+.portrait-seamless-blend {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 14%, black 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 7%, black 83%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 14%, black 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 7%, black 83%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Seamless dark cinema showcase blending into obsidian gallery stage */
+.showcase-seamless-blend {
+  -webkit-mask-image: radial-gradient(
+    ellipse 96% 94% at 50% 48%,
+    black 72%,
+    rgba(0, 0, 0, 0.72) 86%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 96% 94% at 50% 48%,
+    black 72%,
+    rgba(0, 0, 0, 0.72) 86%,
+    transparent 100%
+  );
+}
+
+/* Subtle fine film grain texture */
+.film-grain-layer {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Slow ambient silver atmospheric light drift */
+@keyframes aurora-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, -4%, 0) scale(1.06);
+  }
+}
+
+@keyframes aurora-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5%, 4%, 0) scale(1.08);
+  }
+}
+
+.animate-aurora-a {
+  animation: aurora-drift-a 22s ease-in-out infinite;
+}
+
+.animate-aurora-b {
+  animation: aurora-drift-b 28s ease-in-out infinite;
+}
+
+/* Smooth infinite technology marquees */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 44s linear infinite;
+}
+
+.marquee-track:hover .animate-marquee-left,
+.marquee-track:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Orbital rings and floating icon drift */
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes tech-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.orbit-ring-slow {
+  animation: orbit-cw 58s linear infinite;
+}
+
+.orbit-ring-counter-slow {
+  animation: orbit-ccw 58s linear infinite;
+}
+
+.orbit-ring-med {
+  animation: orbit-ccw 40s linear infinite;
+}
+
+.orbit-ring-counter-med {
+  animation: orbit-cw 40s linear infinite;
+}
+
+.orbit-stage:hover .orbit-ring-slow,
+.orbit-stage:hover .orbit-ring-counter-slow,
+.orbit-stage:hover .orbit-ring-med,
+.orbit-stage:hover .orbit-ring-counter-med {
+  animation-play-state: paused;
+}
+
+.animate-tech-float {
+  animation: tech-float 5.5s ease-in-out infinite;
+}
+
+/* Single-color silver specular light sweep on project cards */
+.card-light-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-light-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 26%,
+    rgba(220, 226, 238, 0.16) 48%,
+    rgba(255, 255, 255, 0.24) 52%,
+    rgba(196, 204, 218, 0.12) 58%,
+    transparent 76%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.card-light-sweep:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+/* Brushed metallic silver obsidian border frame for dark gallery showcases */
+.obsidian-silver-frame {
+  position: relative;
+  background: #0e1117;
+}
+
+.obsidian-silver-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(226, 232, 244, 0.45) 0%,
+    rgba(148, 158, 176, 0.14) 38%,
+    rgba(255, 255, 255, 0.38) 68%,
+    rgba(120, 130, 148, 0.16) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.65;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.obsidian-silver-frame:hover::before {
+  opacity: 1;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #7c8598;
+  outline-offset: 3px;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print-ready structured resume view */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #09090b !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-resume {
+    display: block !important;
+    position: static !important;
+    background: #ffffff !important;
+    color: #09090b !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
